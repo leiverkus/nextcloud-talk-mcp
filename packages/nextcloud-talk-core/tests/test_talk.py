@@ -83,6 +83,13 @@ def test_wait_for_messages_does_not_move_read_marker(make_talk):
     assert rec.last.url.params["setReadMarker"] == "0"
 
 
+def test_wait_for_messages_keeps_notifications(make_talk):
+    # Talk defaults to markNotificationsAsRead=1 when polling, which clears the room's chat notifications.
+    talk, rec = make_talk(ocs_response(200, data=[]))
+    talk.wait_for_messages("t1", last_known_message_id=5)
+    assert rec.last.url.params["markNotificationsAsRead"] == "0"
+
+
 def test_wait_for_messages_empty(make_talk):
     talk, _ = make_talk(ocs_response(200, data=None))
     assert talk.wait_for_messages("t1", last_known_message_id=5) == []
