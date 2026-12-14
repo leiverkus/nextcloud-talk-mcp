@@ -11,6 +11,9 @@ and `permissions_from_flags`. Breaking changes to that surface require a major b
 - `TalkClient.wait_for_messages()` no longer marks the conversation as read. Talk moves the
   read marker by default when polling for new messages; the request now sends
   `setReadMarker=0`. Use `mark_as_read` to move the marker explicitly.
+- `TalkClient.wait_for_messages()` no longer clears the conversation's chat notifications
+  (mentions, replies). The request now sends `markNotificationsAsRead=0`, which
+  needs a Talk server with the `chat-keep-notifications` capability.
 
 ## core-v1.0.2 — 2026-06-01
 

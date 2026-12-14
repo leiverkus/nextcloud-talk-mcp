@@ -86,8 +86,10 @@ class TalkClient:
                 "lastKnownMessageId": last_known_message_id,
                 "limit": limit,
                 "timeout": timeout,
-                # Talk defaults to 1 here, which would mark the chat as read.
+                # Talk defaults both to 1, which would mark the chat as read and
+                # clear its notifications.
                 "setReadMarker": 0,
+                "markNotificationsAsRead": 0,
             },
             # HTTP timeout must outlast the server-side long-poll timeout.
             timeout=timeout + 30,
