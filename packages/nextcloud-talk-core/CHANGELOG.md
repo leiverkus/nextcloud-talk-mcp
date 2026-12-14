@@ -4,6 +4,14 @@ Published to PyPI as `nextcloud-talk-core` and tagged `core-vX.Y.Z`; SemVer.
 The public API is `TalkClient`, `OCSClient`, `Settings`, the models, the errors,
 and `permissions_from_flags`. Breaking changes to that surface require a major bump.
 
+## Unreleased
+
+### Fixed
+
+- `TalkClient.wait_for_messages()` no longer marks the conversation as read. Talk moves the
+  read marker by default when polling for new messages; the request now sends
+  `setReadMarker=0`. Use `mark_as_read` to move the marker explicitly.
+
 ## core-v1.0.2 — 2026-06-01
 
 No functional changes — version bumped in lockstep with `nextcloud-talk-mcp`
