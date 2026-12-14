@@ -112,9 +112,20 @@ def test_send_message_reply_to(make_talk):
     assert b"replyTo=42" in rec.last.content
 
 
-def test_edit_message_uses_put(make_talk):
-    talk, rec = make_talk(ocs_response(200, data={"id": 42, "actorId": "a", "timestamp": 1, "message": "ed"}))
-    assert talk.edit_message("t1", 42, "ed").message == "ed"
+def test_edit_message_returns_edited_message(make_talk):
+    # Talk answers with a new "You edited a message" system message; the edited one is its parent.
+    edited = {"id": 42, "actorId": "a", "timestamp": 1, "message": "ed"}
+    system = {
+        "id": 43,
+        "actorId": "a",
+        "timestamp": 2,
+        "message": "You edited a message",
+        "systemMessage": "message_edited",
+        "parent": edited,
+    }
+    talk, rec = make_talk(ocs_response(200, data=system))
+    msg = talk.edit_message("t1", 42, "ed")
+    assert msg.id == 42 and msg.message == "ed"
     assert rec.last.method == "PUT"
     assert "/api/v1/chat/t1/42" in str(rec.last.url)
 
