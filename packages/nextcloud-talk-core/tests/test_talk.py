@@ -299,6 +299,18 @@ def test_get_reminder_returns_timestamp(make_talk):
     assert rec.last.method == "GET"
 
 
+def test_get_reminder_returns_none_without_reminder(make_talk):
+    talk, _ = make_talk(ocs_response(404, data={"error": "reminder"}, http_status=404))
+    assert talk.get_reminder("t1", 42) is None
+
+
+@pytest.mark.parametrize("data", [{"error": "message"}, []])  # unknown message / unknown room
+def test_get_reminder_raises_for_unknown_message_or_room(make_talk, data):
+    talk, _ = make_talk(ocs_response(404, data=data, http_status=404))
+    with pytest.raises(NextcloudNotFoundError):
+        talk.get_reminder("t1", 42)
+
+
 def test_delete_reminder_uses_delete(make_talk):
     talk, rec = make_talk(ocs_response(200, data={}))
     talk.delete_reminder("t1", 42)

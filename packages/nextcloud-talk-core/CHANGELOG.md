@@ -11,6 +11,14 @@ and `permissions_from_flags`. Breaking changes to that surface require a major b
 - `TalkClient.edit_message()` returns the edited message. It returned the id and text of
   Talk's "You edited a message" system message, so a follow-up edit or delete
   with the returned id targeted the wrong message.
+- `TalkClient.get_reminder()` returns `None` when a message has no reminder, as
+  its signature says, instead of raising `NextcloudNotFoundError`. An unknown
+  room or message still raises.
+
+### Added
+
+- `NextcloudNotFoundError.reason`: the error code Talk reports for some
+  endpoints (e.g. `"message"`, `"reminder"`), or `None`.
 
 ## core-v1.0.3 — 2026-12-14
 

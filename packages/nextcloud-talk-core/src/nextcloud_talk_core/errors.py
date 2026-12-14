@@ -16,7 +16,15 @@ class NextcloudAuthError(NextcloudTalkError):
 
 
 class NextcloudNotFoundError(NextcloudTalkError):
-    """Raised on HTTP 404 or OCS statuscode 404 — room or message not found."""
+    """Raised on HTTP 404 or OCS statuscode 404 — room or message not found.
+
+    `reason` is the error code Talk reports for some endpoints (e.g. "message",
+    "reminder"), or None.
+    """
+
+    def __init__(self, message: str = "", reason: str | None = None) -> None:
+        super().__init__(message)
+        self.reason = reason
 
 
 class NextcloudOCSError(NextcloudTalkError):
