@@ -1,6 +1,6 @@
 # Changelog — nextcloud-talk-mcp
 
-## Unreleased
+## 1.0.3 — 2026-12-14
 
 ### Fixed
 
@@ -10,6 +10,10 @@
 - `wait_for_messages` no longer clears the conversation's chat notifications
   (mentions, replies). The request now sends `markNotificationsAsRead=0`, which
   needs a Talk server with the `chat-keep-notifications` capability.
+
+### Changed
+
+- Requires `nextcloud-talk-core>=1.0.3`, which contains both fixes.
 
 ## 1.0.2 — 2026-06-01
 

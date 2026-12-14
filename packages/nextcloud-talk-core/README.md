@@ -16,7 +16,7 @@ pip install nextcloud-talk-core
 Or pin to a Git tag without PyPI:
 
 ```bash
-pip install "git+https://github.com/leiverkus/nextcloud-talk-mcp.git@core-v1.0.1#subdirectory=packages/nextcloud-talk-core"
+pip install "git+https://github.com/leiverkus/nextcloud-talk-mcp.git@core-v1.0.3#subdirectory=packages/nextcloud-talk-core"
 ```
 
 ## Use
