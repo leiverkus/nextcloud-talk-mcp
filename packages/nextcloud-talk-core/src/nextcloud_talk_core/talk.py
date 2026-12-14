@@ -112,7 +112,9 @@ class TalkClient:
             f"/api/v1/chat/{token}/{message_id}",
             data={"message": message},
         )
-        return Message.from_api(data)
+        # Talk returns the "You edited a message" system message; the edited
+        # message itself is its parent.
+        return Message.from_api(data.get("parent") or data)
 
     def delete_message(self, token: str, message_id: int) -> str:
         """Delete a message. Returns the resulting system message text."""

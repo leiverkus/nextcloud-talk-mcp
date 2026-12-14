@@ -4,6 +4,14 @@ Published to PyPI as `nextcloud-talk-core` and tagged `core-vX.Y.Z`; SemVer.
 The public API is `TalkClient`, `OCSClient`, `Settings`, the models, the errors,
 and `permissions_from_flags`. Breaking changes to that surface require a major bump.
 
+## Unreleased
+
+### Fixed
+
+- `TalkClient.edit_message()` returns the edited message. It returned the id and text of
+  Talk's "You edited a message" system message, so a follow-up edit or delete
+  with the returned id targeted the wrong message.
+
 ## core-v1.0.3 — 2026-12-14
 
 ### Fixed

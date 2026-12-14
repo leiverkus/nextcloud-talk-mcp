@@ -1,5 +1,13 @@
 # Changelog — nextcloud-talk-mcp
 
+## Unreleased
+
+### Fixed
+
+- `edit_message` returns the edited message. It returned the id and text of
+  Talk's "You edited a message" system message, so a follow-up edit or delete
+  with the returned id targeted the wrong message.
+
 ## 1.0.3 — 2026-12-14
 
 ### Fixed
