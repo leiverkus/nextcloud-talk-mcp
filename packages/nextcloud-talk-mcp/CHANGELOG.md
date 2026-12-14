@@ -1,6 +1,6 @@
 # Changelog — nextcloud-talk-mcp
 
-## Unreleased
+## 1.1.0 — 2026-12-14
 
 ### Fixed
 
@@ -9,6 +9,10 @@
   with the returned id targeted the wrong message.
 - `get_reminder` returns `remindAt: null` when a message has no reminder instead
   of failing with a 404 error. An unknown room or message is still an error.
+
+### Changed
+
+- Requires `nextcloud-talk-core>=1.1.0`, which contains both fixes.
 
 ## 1.0.3 — 2026-12-14
 

@@ -11,7 +11,7 @@ from nextcloud_talk_core import (
     NextcloudTransportError,
 )
 
-__version__ = "1.0.3"
+__version__ = "1.1.0"
 
 __all__ = [
     "NextcloudAuthError",
