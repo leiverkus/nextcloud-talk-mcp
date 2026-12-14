@@ -1,5 +1,13 @@
 # Changelog — nextcloud-talk-mcp
 
+## Unreleased
+
+### Fixed
+
+- `wait_for_messages` no longer marks the conversation as read. Talk moves the
+  read marker by default when polling for new messages; the request now sends
+  `setReadMarker=0`. Use `mark_as_read` to move the marker explicitly.
+
 ## 1.0.2 — 2026-06-01
 
 ### Fixed

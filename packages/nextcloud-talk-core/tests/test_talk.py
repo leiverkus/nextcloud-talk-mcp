@@ -76,6 +76,13 @@ def test_wait_for_messages_params_and_caps(make_talk):
     assert "timeout=60" in url and "limit=200" in url  # capped
 
 
+def test_wait_for_messages_does_not_move_read_marker(make_talk):
+    # Talk defaults to setReadMarker=1 when polling; a read must not mark the chat as read.
+    talk, rec = make_talk(ocs_response(200, data=[]))
+    talk.wait_for_messages("t1", last_known_message_id=5)
+    assert rec.last.url.params["setReadMarker"] == "0"
+
+
 def test_wait_for_messages_empty(make_talk):
     talk, _ = make_talk(ocs_response(200, data=None))
     assert talk.wait_for_messages("t1", last_known_message_id=5) == []
