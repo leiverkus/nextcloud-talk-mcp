@@ -118,7 +118,7 @@ pip install nextcloud-talk-core
 ```python
 from nextcloud_talk_core import TalkClient
 
-with TalkClient.from_env() as talk:           # reads NC_URL / NC_USER / NC_APP_PASSWORD
+with TalkClient.from_env() as talk:  # reads NC_URL / NC_USER / NC_APP_PASSWORD
     for c in talk.list_conversations():
         print(c.token, c.name, c.unread)
 ```
