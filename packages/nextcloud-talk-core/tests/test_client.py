@@ -128,6 +128,22 @@ def test_http_404_maps_to_not_found(make_client):
         client.get("/api/v4/room")
 
 
+@pytest.mark.parametrize("http_status", [404, 200])
+def test_not_found_carries_reason(make_client, http_status):
+    client, _ = make_client(ocs_response(404, data={"error": "reminder"}, http_status=http_status))
+    with pytest.raises(NextcloudNotFoundError) as exc:
+        client.get("/api/v1/chat/x/1/reminder")
+    assert exc.value.reason == "reminder"
+
+
+@pytest.mark.parametrize("response", [httpx.Response(404, text="nope"), httpx.Response(404, json=["x"])])
+def test_not_found_without_reason(make_client, response):
+    client, _ = make_client(response)
+    with pytest.raises(NextcloudNotFoundError) as exc:
+        client.get("/api/v4/room")
+    assert exc.value.reason is None
+
+
 def test_http_400_maps_to_ocs_error(make_client):
     client, _ = make_client(httpx.Response(400, text="bad request"))
     with pytest.raises(NextcloudOCSError) as exc:

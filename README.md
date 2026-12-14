@@ -50,7 +50,7 @@ Auth is via a Nextcloud **app password** (Basic Auth), which works even on SSO/S
 
 | Tool | Kind | Description |
 |---|---|---|
-| `get_reminder(token, message_id)` | read | Get the reminder set on a message (if any). |
+| `get_reminder(token, message_id)` | read | Get the reminder set on a message; `remindAt` is null if there is none. |
 | `set_reminder(token, message_id, timestamp)` | **write** | Set a reminder; `timestamp` is the Unix time (seconds) it fires. |
 | `delete_reminder(token, message_id)` | **write** | Clear the reminder on a message. |
 

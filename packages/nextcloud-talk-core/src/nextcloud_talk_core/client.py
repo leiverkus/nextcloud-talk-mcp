@@ -21,6 +21,14 @@ _RETRY_STATUSES = {500, 502, 503, 504}
 _IDEMPOTENT_METHODS = {"GET", "HEAD", "OPTIONS", "DELETE"}
 
 
+def _error_reason(resp: httpx.Response) -> str | None:
+    """Return the error code in `ocs.data.error`, if the response has one."""
+    try:
+        return resp.json()["ocs"]["data"]["error"]
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
 class OCSClient:
     """Thin wrapper around httpx.Client for the Spreed OCS API.
 
@@ -125,7 +133,7 @@ class OCSClient:
         if resp.status_code == 401:
             raise NextcloudAuthError("authentication failed (HTTP 401) — check NC_USER and NC_APP_PASSWORD")
         if resp.status_code == 404:
-            raise NextcloudNotFoundError(f"not found (HTTP 404): {resp.request.url}")
+            raise NextcloudNotFoundError(f"not found (HTTP 404): {resp.request.url}", _error_reason(resp))
         if resp.status_code >= 400:
             raise NextcloudOCSError(resp.status_code, f"HTTP {resp.status_code}: {resp.text[:200]}")
 
@@ -149,5 +157,5 @@ class OCSClient:
         if statuscode == 401:
             raise NextcloudAuthError(meta.get("message", "OCS authentication failed"))
         if statuscode == 404:
-            raise NextcloudNotFoundError(meta.get("message", "OCS resource not found"))
+            raise NextcloudNotFoundError(meta.get("message", "OCS resource not found"), _error_reason(resp))
         raise NextcloudOCSError(statuscode, meta.get("message", ""))

@@ -229,6 +229,11 @@ def test_get_reminder(talk):
     talk.get_reminder.assert_called_once_with("t1", 42)
 
 
+def test_get_reminder_without_reminder(talk):
+    talk.get_reminder.return_value = None
+    assert server.get_reminder("t1", 42) == {"messageId": 42, "remindAt": None}
+
+
 def test_delete_reminder(talk):
     assert server.delete_reminder("t1", 42) == {"messageId": 42, "reminderCleared": True}
     talk.delete_reminder.assert_called_once_with("t1", 42)

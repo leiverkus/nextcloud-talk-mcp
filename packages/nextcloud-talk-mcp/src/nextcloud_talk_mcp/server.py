@@ -285,7 +285,7 @@ def set_reminder(token: str, message_id: int, timestamp: int) -> dict:
 
 @mcp.tool(annotations={"readOnlyHint": True})
 def get_reminder(token: str, message_id: int) -> dict:
-    """Get the reminder set on a message (if any)."""
+    """Get the reminder set on a message. `remindAt` is null if there is none."""
     return {"messageId": message_id, "remindAt": _get_talk().get_reminder(token, message_id)}
 
 

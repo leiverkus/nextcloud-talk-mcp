@@ -18,6 +18,7 @@ import json
 
 from nextcloud_talk_core.client import OCSClient
 from nextcloud_talk_core.config import Settings
+from nextcloud_talk_core.errors import NextcloudNotFoundError
 from nextcloud_talk_core.models import (
     Conversation,
     Mention,
@@ -221,7 +222,14 @@ class TalkClient:
         )
 
     def get_reminder(self, token: str, message_id: int) -> int | None:
-        data = self._ocs.get(f"/api/v1/chat/{token}/{message_id}/reminder")
+        """Return the reminder's Unix time, or None if the message has none."""
+        try:
+            data = self._ocs.get(f"/api/v1/chat/{token}/{message_id}/reminder")
+        except NextcloudNotFoundError as exc:
+            # Talk also answers 404 for an unknown room or message; keep raising those.
+            if exc.reason == "reminder":
+                return None
+            raise
         return (data or {}).get("timestamp")
 
     def delete_reminder(self, token: str, message_id: int) -> None:
