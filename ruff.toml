@@ -1,0 +1,9 @@
+# Applies to everything outside packages/ (scripts/, README code blocks).
+# The packages carry their own [tool.ruff]; keep the lint rules in sync.
+# Explicit on purpose: ruff's default rule set changes between releases, and CI
+# installs ruff unpinned. line-length stays at ruff's default (88) here.
+target-version = "py310"
+
+[lint]
+select = ["E", "F", "W", "I", "UP"]
+ignore = ["E501"]
