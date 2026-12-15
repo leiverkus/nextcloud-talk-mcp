@@ -4,7 +4,7 @@ Published to PyPI as `nextcloud-talk-core` and tagged `core-vX.Y.Z`; SemVer.
 The public API is `TalkClient`, `OCSClient`, `Settings`, the models, the errors,
 and `permissions_from_flags`. Breaking changes to that surface require a major bump.
 
-## Unreleased
+## core-v1.1.1 — 2026-12-15
 
 ### Fixed
 

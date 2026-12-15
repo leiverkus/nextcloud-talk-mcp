@@ -1,6 +1,6 @@
 # Changelog — nextcloud-talk-mcp
 
-## Unreleased
+## 1.1.1 — 2026-12-15
 
 ### Fixed
 
@@ -13,6 +13,7 @@
 - Requires `fastmcp>=3,<4` (was `>=2,<4`). FastMCP 2.x was never supported:
   2.0.0 does not import, and later 2.x releases register tools differently.
   CI now also tests against the lowest supported FastMCP release.
+- Requires `nextcloud-talk-core>=1.1.1`, which contains the 304 fix.
 
 ### Documentation
 
