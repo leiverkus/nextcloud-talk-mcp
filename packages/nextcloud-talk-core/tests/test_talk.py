@@ -73,7 +73,7 @@ def test_wait_for_messages_params_and_caps(make_talk):
     assert out[0].id == 7
     url = str(rec.last.url)
     assert "lookIntoFuture=1" in url and "lastKnownMessageId=5" in url
-    assert "timeout=60" in url and "limit=200" in url  # capped
+    assert "timeout=30" in url and "limit=200" in url  # capped
 
 
 def test_wait_for_messages_does_not_move_read_marker(make_talk):

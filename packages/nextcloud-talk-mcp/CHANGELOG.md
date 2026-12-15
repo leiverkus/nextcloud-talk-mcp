@@ -1,5 +1,17 @@
 # Changelog — nextcloud-talk-mcp
 
+## 1.1.2 — 2026-12-15
+
+### Fixed
+
+- `wait_for_messages` with a `timeout` between 31 and 60 seconds failed with
+  `OCS error 400`: Talk rejects anything above 30, although its API docs say
+  60. The timeout is now capped at 30 seconds, and the description says so.
+
+### Changed
+
+- Requires `nextcloud-talk-core>=1.1.2`, which contains the fix.
+
 ## 1.1.1 — 2026-12-15
 
 ### Fixed
