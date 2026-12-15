@@ -4,6 +4,14 @@ Published to PyPI as `nextcloud-talk-core` and tagged `core-vX.Y.Z`; SemVer.
 The public API is `TalkClient`, `OCSClient`, `Settings`, the models, the errors,
 and `permissions_from_flags`. Breaking changes to that surface require a major bump.
 
+## Unreleased
+
+### Documentation
+
+- `wait_for_messages`: `timeout` limits how long Talk waits for a new message,
+  not the total duration of the call. Skipping past hidden messages can add
+  short follow-up requests. The README and the tool description now say so.
+
 ## core-v1.2.1 — 2026-12-15
 
 ### Fixed

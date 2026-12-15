@@ -81,10 +81,11 @@ def wait_for_messages(
 ) -> list[dict]:
     """Long-poll for NEW messages after `last_known_message_id`.
 
-    Blocks server-side until a new message arrives or `timeout` seconds pass
-    (then returns an empty list). Use the highest `id` from read_messages as
-    `last_known_message_id`. `timeout` is capped at 30, `limit` at 200 by the
-    API."""
+    Talk waits until a new message arrives or `timeout` seconds pass (then
+    returns an empty list). `timeout` limits that wait, not the whole call:
+    skipping past messages hidden from you can add short follow-up requests.
+    Use the highest `id` from read_messages as `last_known_message_id`.
+    `timeout` is capped at 30, `limit` at 200 by the API."""
     msgs = _get_talk().wait_for_messages(token, last_known_message_id, limit, timeout)
     return [_message_dict(m) for m in msgs]
 
