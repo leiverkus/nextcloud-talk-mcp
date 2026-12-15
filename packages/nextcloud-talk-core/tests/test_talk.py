@@ -132,12 +132,22 @@ def test_wait_for_messages_stops_when_cursor_does_not_advance(make_talk):
     assert len(rec.requests) == 1
 
 
-def test_wait_for_messages_stops_at_deadline(make_talk, monkeypatch):
-    clock = iter([0.0, 31.0])
+@pytest.mark.parametrize("timeout", [0, 1])
+def test_wait_for_messages_follows_cursor_with_short_timeout(make_talk, timeout):
+    # With a short budget the follow-up must still happen, without waiting.
+    talk, rec = make_talk([_page([], last_given=9), _page([_MSG], last_given=12)])
+    out = talk.wait_for_messages("t1", last_known_message_id=5, timeout=timeout)
+    assert [m.id for m in out] == [12]
+    assert [r.url.params["timeout"] for r in rec.requests] == [str(timeout), "0"]
+
+
+def test_wait_for_messages_follow_up_after_deadline_does_not_wait(make_talk, monkeypatch):
+    clock = iter([0.0, 31.0, 31.0])
     monkeypatch.setattr("nextcloud_talk_core.talk.time.monotonic", lambda: next(clock))
-    talk, rec = make_talk([_page([], last_given=9)])
+    talk, rec = make_talk([_page([], last_given=9), httpx.Response(304)])
     assert talk.wait_for_messages("t1", last_known_message_id=5) == []
-    assert len(rec.requests) == 1
+    assert [r.url.params["timeout"] for r in rec.requests] == ["30", "0"]
+    assert rec.requests[1].url.params["lastKnownMessageId"] == "9"
 
 
 def test_wait_for_messages_timeout_304(make_talk):
