@@ -74,7 +74,7 @@ Auth is via a Nextcloud **app password** (Basic Auth), which works even on SSO/S
 
 `token` always comes from `list_conversations()`. Conversation `type` codes: **1** = one-to-one, **2** = group, **3** = public, **4** = changelog, **6** = "Note to self".
 
-> **Write and destructive tools require confirmation.** Read-only tools carry a `readOnlyHint: true` annotation; destructive ones (`delete_message`, `delete_conversation`, `remove_participant`) carry `destructiveHint: true`. Write tools carry neither, so a well-behaved MCP client treats them as non-read-only and prompts before running them. That confirmation step is intentional — do not bypass it, especially on shared or institutional channels.
+> **Whether you are asked before a write or delete depends on your MCP client.** Read-only tools carry a `readOnlyHint: true` annotation; destructive ones (`delete_message`, `delete_conversation`, `remove_participant`) carry `destructiveHint: true`. Write tools carry neither, so a client can tell them apart from reads. The server cannot enforce a confirmation: the MCP specification only recommends that clients ask before sensitive operations, and treats annotations as hints. Check how your client handles tool approvals before you use it, and keep confirmations on, especially for deleting conversations, removing participants and changing permissions on shared or institutional channels.
 
 ## Installation
 
@@ -187,7 +187,7 @@ Restart Claude Desktop; the tools then appear under the `nextcloud-talk` server.
 
 - **Use an app password, never your login password.** App passwords are revocable per-device under Settings → Security and never expose your real credentials.
 - **Keep secrets out of version control.** `.env` is gitignored; only `.env.example` (placeholders) is committed.
-- **Write and destructive tools prompt before running.** Write tools (e.g. `send_message`) are not marked read-only, and destructive ones (`delete_message`, `delete_conversation`, `remove_participant`) carry `destructiveHint`, so MCP clients ask for confirmation first. This is by design — leave it on.
+- **Confirmation depends on your MCP client.** Write tools (e.g. `send_message`) are not marked read-only, and destructive ones (`delete_message`, `delete_conversation`, `remove_participant`) carry `destructiveHint`. Whether the client asks before running them is up to the client and its settings; the server cannot enforce it. Keep tool approvals on.
 
 ## Contributing
 

@@ -95,6 +95,18 @@ def test_wait_for_messages_empty(make_talk):
     assert talk.wait_for_messages("t1", last_known_message_id=5) == []
 
 
+def test_wait_for_messages_timeout_304(make_talk):
+    # Talk answers a long poll without new messages with an empty 304.
+    talk, _ = make_talk(httpx.Response(304))
+    assert talk.wait_for_messages("t1", last_known_message_id=5) == []
+
+
+def test_read_messages_no_messages_304(make_talk):
+    # Talk answers 304 when there are no (older) messages.
+    talk, _ = make_talk(httpx.Response(304))
+    assert talk.read_messages("t1") == []
+
+
 # --- chat: write ----------------------------------------------------------
 
 

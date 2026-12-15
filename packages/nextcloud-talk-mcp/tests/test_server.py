@@ -9,9 +9,11 @@ established MCP output dict.
 
 from __future__ import annotations
 
+import asyncio
 from unittest.mock import MagicMock
 
 import pytest
+from fastmcp import Client
 from nextcloud_talk_core import (
     Attachment,
     Conversation,
@@ -32,6 +34,28 @@ def talk():
     server._talk = mock
     yield mock
     server._talk = previous
+
+
+# --- MCP protocol ---------------------------------------------------------
+
+
+def test_tools_over_mcp_protocol(talk):
+    # The other tests call the decorated functions directly. This one goes the
+    # way an MCP client does: list the tools, then call one through FastMCP.
+    talk.read_messages.return_value = [Message(id=1, actor="Al", timestamp=2, message="hi")]
+
+    async def run():
+        async with Client(server.mcp) as client:
+            tools = {t.name: t for t in await client.list_tools()}
+            result = await client.call_tool("read_messages", {"token": "t1", "limit": 5})
+            return tools, result.structured_content
+
+    tools, content = asyncio.run(run())
+    assert len(tools) == 24
+    assert tools["read_messages"].annotations.readOnlyHint is True
+    assert tools["delete_conversation"].annotations.destructiveHint is True
+    assert content == {"result": [{"id": 1, "actor": "Al", "timestamp": 2, "message": "hi", "attachments": []}]}
+    talk.read_messages.assert_called_once_with("t1", 5)
 
 
 # --- chat: read -----------------------------------------------------------

@@ -130,6 +130,10 @@ class OCSClient:
 
     @staticmethod
     def _handle_response(resp: httpx.Response) -> Any:
+        if resp.status_code == 304:
+            # Not Modified, with an empty body: Talk sends it for a chat request
+            # with no (newer/older) messages, e.g. when a long poll times out.
+            return None
         if resp.status_code == 401:
             raise NextcloudAuthError("authentication failed (HTTP 401) — check NC_USER and NC_APP_PASSWORD")
         if resp.status_code == 404:

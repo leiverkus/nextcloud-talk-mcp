@@ -62,7 +62,7 @@ class TalkClient:
             f"/api/v1/chat/{token}",
             params={"lookIntoFuture": 0, "limit": limit},
         )
-        return [Message.from_api(m) for m in data]
+        return [Message.from_api(m) for m in data or []]
 
     def list_mentions(self, token: str, limit: int = 20) -> list[Mention]:
         data = self._ocs.get(

@@ -1,5 +1,25 @@
 # Changelog — nextcloud-talk-mcp
 
+## Unreleased
+
+### Fixed
+
+- `wait_for_messages` returns an empty list when no new message arrives before
+  the timeout. It failed with `OCS error 304`, because Talk answers such a poll
+  with an empty `304 Not Modified`. `read_messages` handles the same case.
+
+### Changed
+
+- Requires `fastmcp>=3,<4` (was `>=2,<4`). FastMCP 2.x was never supported:
+  2.0.0 does not import, and later 2.x releases register tools differently.
+  CI now also tests against the lowest supported FastMCP release.
+
+### Documentation
+
+- The README no longer promises that write and destructive tools always ask
+  for confirmation. That depends on the MCP client; the tool annotations are
+  hints.
+
 ## 1.1.0 — 2026-12-14
 
 ### Fixed
