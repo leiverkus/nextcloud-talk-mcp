@@ -1,6 +1,6 @@
 # Changelog — nextcloud-talk-mcp
 
-## Unreleased
+## 1.2.0 — 2026-12-15
 
 ### Fixed
 
@@ -8,6 +8,10 @@
   answers with only hidden messages; it keeps polling from Talk's cursor until
   a visible message arrives or the timeout runs out (fix in
   `nextcloud-talk-core`).
+
+### Changed
+
+- Requires `nextcloud-talk-core>=1.2.0`, which contains the fix.
 
 ## 1.1.2 — 2026-12-15
 
