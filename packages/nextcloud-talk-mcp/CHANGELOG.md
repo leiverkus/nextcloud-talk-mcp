@@ -1,6 +1,6 @@
 # Changelog — nextcloud-talk-mcp
 
-## Unreleased
+## 1.2.1 — 2026-12-15
 
 ### Fixed
 
@@ -8,6 +8,10 @@
   a page of hidden messages: the remaining time rounded down to zero and the
   follow-up poll was skipped. Follow-up polls now always happen; once the
   time is used up they run with `timeout=0`, which Talk answers at once.
+
+### Changed
+
+- Requires `nextcloud-talk-core>=1.2.1`, which contains the fix.
 
 ## 1.2.0 — 2026-12-15
 
