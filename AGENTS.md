@@ -18,7 +18,7 @@ packages/nextcloud-talk-core/        # reusable, MCP-free — on PyPI + Git tags
   src/nextcloud_talk_core/
     talk.py        # TalkClient — one domain method per Talk operation → models
     client.py      # OCSClient — HTTP, retries, OCS envelope → typed exceptions
-    models.py      # Conversation/Message/Attachment/Participant/Mention/Reaction (from_api)
+    models.py      # Conversation/Message/MessagePage/Attachment/Participant/Mention/Reaction
     permissions.py # permissions_from_flags() → attendee bitmask
     config.py      # Settings.from_env()
     errors.py      # exception hierarchy

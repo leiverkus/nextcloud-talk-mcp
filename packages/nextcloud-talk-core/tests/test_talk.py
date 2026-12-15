@@ -95,6 +95,51 @@ def test_wait_for_messages_empty(make_talk):
     assert talk.wait_for_messages("t1", last_known_message_id=5) == []
 
 
+def _page(data, last_given=None):
+    resp = ocs_response(200, data=data)
+    if last_given is not None:
+        resp.headers["X-Chat-Last-Given"] = str(last_given)
+    return resp
+
+
+_MSG = {"id": 12, "actorId": "a", "timestamp": 1, "message": "visible"}
+
+
+def test_wait_for_messages_page_returns_server_cursor(make_talk):
+    talk, _ = make_talk(_page([_MSG], last_given=12))
+    page = talk.wait_for_messages_page("t1", last_known_message_id=5)
+    assert [m.id for m in page.messages] == [12] and page.last_given == 12
+
+
+def test_wait_for_messages_page_without_cursor(make_talk):
+    talk, _ = make_talk(httpx.Response(304))
+    page = talk.wait_for_messages_page("t1", last_known_message_id=5)
+    assert page.messages == [] and page.last_given is None
+
+
+def test_wait_for_messages_follows_cursor_past_hidden_messages(make_talk):
+    # Talk returns 200 with no messages but an advanced cursor when every message
+    # in the fetched page is hidden from the user; the next poll must start there.
+    talk, rec = make_talk([_page([], last_given=9), _page([_MSG], last_given=12)])
+    out = talk.wait_for_messages("t1", last_known_message_id=5)
+    assert [m.id for m in out] == [12]
+    assert [r.url.params["lastKnownMessageId"] for r in rec.requests] == ["5", "9"]
+
+
+def test_wait_for_messages_stops_when_cursor_does_not_advance(make_talk):
+    talk, rec = make_talk(_page([], last_given=5))
+    assert talk.wait_for_messages("t1", last_known_message_id=5) == []
+    assert len(rec.requests) == 1
+
+
+def test_wait_for_messages_stops_at_deadline(make_talk, monkeypatch):
+    clock = iter([0.0, 31.0])
+    monkeypatch.setattr("nextcloud_talk_core.talk.time.monotonic", lambda: next(clock))
+    talk, rec = make_talk([_page([], last_given=9)])
+    assert talk.wait_for_messages("t1", last_known_message_id=5) == []
+    assert len(rec.requests) == 1
+
+
 def test_wait_for_messages_timeout_304(make_talk):
     # Talk answers a long poll without new messages with an empty 304.
     talk, _ = make_talk(httpx.Response(304))

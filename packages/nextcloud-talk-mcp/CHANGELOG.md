@@ -1,5 +1,14 @@
 # Changelog — nextcloud-talk-mcp
 
+## Unreleased
+
+### Fixed
+
+- `wait_for_messages` no longer returns an empty list straight away when Talk
+  answers with only hidden messages; it keeps polling from Talk's cursor until
+  a visible message arrives or the timeout runs out (fix in
+  `nextcloud-talk-core`).
+
 ## 1.1.2 — 2026-12-15
 
 ### Fixed

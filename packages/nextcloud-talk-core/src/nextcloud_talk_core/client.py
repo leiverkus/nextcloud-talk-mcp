@@ -75,6 +75,16 @@ class OCSClient:
     ) -> Any:
         return self.request("GET", path, params=params, timeout=timeout)
 
+    def get_with_headers(
+        self,
+        path: str,
+        *,
+        params: dict[str, Any] | None = None,
+        timeout: float | None = None,
+    ) -> tuple[Any, httpx.Headers]:
+        """Like get(), but also return the response headers (e.g. Talk's chat cursor)."""
+        return self._request("GET", path, params=params, timeout=timeout)
+
     def post(self, path: str, *, data: dict[str, Any] | None = None, app: str | None = None) -> Any:
         return self.request("POST", path, data=data, app=app)
 
@@ -94,6 +104,18 @@ class OCSClient:
         timeout: float | None = None,
         app: str | None = None,
     ) -> Any:
+        return self._request(method, path, params=params, data=data, timeout=timeout, app=app)[0]
+
+    def _request(
+        self,
+        method: str,
+        path: str,
+        *,
+        params: dict[str, Any] | None = None,
+        data: dict[str, Any] | None = None,
+        timeout: float | None = None,
+        app: str | None = None,
+    ) -> tuple[Any, httpx.Headers]:
         # `app` overrides the OCS app base path (default: spreed). Used for the
         # files_sharing endpoint, which lives outside the Talk app.
         if app is None:
@@ -119,7 +141,7 @@ class OCSClient:
                 self._sleep_backoff(attempt)
                 continue
 
-            return self._handle_response(resp)
+            return self._handle_response(resp), resp.headers
 
         # Defensive: loop always returns or raises above.
         raise NextcloudTransportError(f"request failed after retries: {last_transport_exc!r}")

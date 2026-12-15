@@ -55,6 +55,19 @@ class Message:
 
 
 @dataclass
+class MessagePage:
+    """One long-poll result: the visible messages plus Talk's cursor.
+
+    `last_given` is the id of the last message Talk looked at (the
+    `X-Chat-Last-Given` header), hidden ones included. Use it as the next
+    `last_known_message_id`. None when Talk sent no cursor (nothing new).
+    """
+
+    messages: list[Message]
+    last_given: int | None = None
+
+
+@dataclass
 class Conversation:
     token: str
     name: str

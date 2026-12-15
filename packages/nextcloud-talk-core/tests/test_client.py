@@ -122,6 +122,14 @@ def test_http_401_maps_to_auth_error(make_client):
         client.get("/api/v4/room")
 
 
+def test_get_with_headers_returns_data_and_headers(make_client):
+    resp = ocs_response(200, data=[1])
+    resp.headers["X-Chat-Last-Given"] = "42"
+    client, _ = make_client(resp)
+    data, headers = client.get_with_headers("/api/v1/chat/x")
+    assert data == [1] and headers["x-chat-last-given"] == "42"
+
+
 def test_http_304_not_modified_is_empty(make_client):
     client, _ = make_client(httpx.Response(304))
     assert client.get("/api/v1/chat/x") is None
