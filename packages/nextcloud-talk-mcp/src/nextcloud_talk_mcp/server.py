@@ -83,7 +83,7 @@ def wait_for_messages(
 
     Blocks server-side until a new message arrives or `timeout` seconds pass
     (then returns an empty list). Use the highest `id` from read_messages as
-    `last_known_message_id`. `timeout` is capped at 60, `limit` at 200 by the
+    `last_known_message_id`. `timeout` is capped at 30, `limit` at 200 by the
     API."""
     msgs = _get_talk().wait_for_messages(token, last_known_message_id, limit, timeout)
     return [_message_dict(m) for m in msgs]

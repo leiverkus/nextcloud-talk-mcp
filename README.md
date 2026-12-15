@@ -29,7 +29,7 @@ Auth is via a Nextcloud **app password** (Basic Auth), which works even on SSO/S
 |---|---|---|
 | `list_conversations()` | read | List all Talk conversations (rooms) the user is part of — `token`, `name`, `type`, `unread`, `lastMessage`. |
 | `read_messages(token, limit=30)` | read | Read the most recent messages in a conversation. Each message includes an `attachments` list (shared files, with name/path/mimetype/size where available). |
-| `wait_for_messages(token, last_known_message_id, limit=100, timeout=30)` | read | Long-poll for NEW messages after a given message id; blocks up to `timeout` seconds (max 60). |
+| `wait_for_messages(token, last_known_message_id, limit=100, timeout=30)` | read | Long-poll for NEW messages after a given message id; blocks up to `timeout` seconds (max 30). |
 | `list_mentions(token, limit=20)` | read | List users/rooms that can be `@`-mentioned in a conversation (autocomplete candidates). |
 | `send_message(token, message, reply_to=None)` | **write** | Send a message, optionally as a reply to a message id. |
 | `edit_message(token, message_id, message)` | **write** | Edit an existing message (needs `edit-messages` capability). |

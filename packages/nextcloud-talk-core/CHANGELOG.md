@@ -4,6 +4,14 @@ Published to PyPI as `nextcloud-talk-core` and tagged `core-vX.Y.Z`; SemVer.
 The public API is `TalkClient`, `OCSClient`, `Settings`, the models, the errors,
 and `permissions_from_flags`. Breaking changes to that surface require a major bump.
 
+## Unreleased
+
+### Fixed
+
+- `TalkClient.wait_for_messages()` with a `timeout` between 31 and 60 seconds failed with
+  `OCS error 400`: Talk rejects anything above 30, although its API docs say
+  60. The timeout is now capped at 30 seconds, and the description says so.
+
 ## core-v1.1.1 — 2026-12-15
 
 ### Fixed

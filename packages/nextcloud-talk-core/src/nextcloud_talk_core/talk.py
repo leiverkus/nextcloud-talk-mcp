@@ -78,7 +78,8 @@ class TalkClient:
         limit: int = 100,
         timeout: int = 30,
     ) -> list[Message]:
-        timeout = min(timeout, 60)
+        # Talk rejects a timeout above 30 s with HTTP 400 (its API docs say 60).
+        timeout = min(timeout, 30)
         limit = min(limit, 200)
         data = self._ocs.get(
             f"/api/v1/chat/{token}",
