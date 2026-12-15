@@ -87,6 +87,8 @@ class TalkClient:
         nothing newer exists, so callers never get stuck on the same cursor.
         Follow-up polls wait only for what is left of `timeout`; once it is
         used up they do not wait at all (Talk answers `timeout=0` at once).
+        `timeout` therefore limits the waiting, not the total duration: each
+        follow-up still costs one round trip.
         """
         deadline = time.monotonic() + min(timeout, 30)
         cursor = last_known_message_id

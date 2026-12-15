@@ -1,5 +1,13 @@
 # Changelog — nextcloud-talk-mcp
 
+## Unreleased
+
+### Documentation
+
+- `wait_for_messages`: `timeout` limits how long Talk waits for a new message,
+  not the total duration of the call. Skipping past hidden messages can add
+  short follow-up requests. The README and the tool description now say so.
+
 ## 1.2.1 — 2026-12-15
 
 ### Fixed
