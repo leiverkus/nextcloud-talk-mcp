@@ -46,6 +46,19 @@ jobs:
           if env -u NC_URL -u NC_USER -u NC_APP_PASSWORD python scripts/smoke_live.py; then rc=0; else rc=$?; fi
           test "$rc" -eq 2 || { echo "expected exit 2 (config error), got $rc"; exit 1; }
 
+  test-fastmcp-min:
+    # The MCP server declares fastmcp>=3,<4; make sure the lower bound works.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6.0.2
+      - uses: actions/setup-python@v6.2.0
+        with:
+          python-version: "3.10"
+          cache: pip
+      - run: pip install "fastmcp==3.0.0" -e packages/nextcloud-talk-core -e packages/nextcloud-talk-mcp pytest
+      - run: python -c "import fastmcp; assert fastmcp.__version__ == '3.0.0', fastmcp.__version__"
+      - run: pytest packages/nextcloud-talk-mcp/tests
+
   git-install-verify:
     # Verifies the real Git-install path the bridge repo relies on:
     # `pip install "git+...#subdirectory=packages/nextcloud-talk-core"`.

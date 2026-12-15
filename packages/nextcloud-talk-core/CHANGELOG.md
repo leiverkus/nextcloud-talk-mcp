@@ -4,6 +4,15 @@ Published to PyPI as `nextcloud-talk-core` and tagged `core-vX.Y.Z`; SemVer.
 The public API is `TalkClient`, `OCSClient`, `Settings`, the models, the errors,
 and `permissions_from_flags`. Breaking changes to that surface require a major bump.
 
+## Unreleased
+
+### Fixed
+
+- A chat request that Talk answers with `304 Not Modified` returns an empty
+  result instead of raising `NextcloudOCSError`. Talk sends it when a
+  `wait_for_messages()` long poll times out without new messages, and when
+  `read_messages()` finds no messages. `OCSClient` returns `None` for any 304.
+
 ## core-v1.1.0 — 2026-12-14
 
 ### Fixed

@@ -57,7 +57,8 @@ Conversations (`list_conversations`, `create_conversation`, `rename_conversation
 `set_participant_permissions`), reactions (`add_reaction`, `remove_reaction`,
 `list_reactions`), reminders (`set_reminder`, `get_reminder`, `delete_reminder`),
 and file sharing (`share_file_to_conversation`). Read-only tools carry
-`readOnlyHint`; destructive ones carry `destructiveHint` so clients prompt first.
+`readOnlyHint`; destructive ones carry `destructiveHint`. Whether you are asked
+before a write or delete depends on your MCP client and its settings.
 
 Full tool reference, security notes, and source:
 <https://github.com/leiverkus/nextcloud-talk-mcp>

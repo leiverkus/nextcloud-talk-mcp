@@ -73,8 +73,9 @@ package — never run scripts from a cwd that shadows it.
 - **Mark write/destructive tools.** Reads carry `@mcp.tool(annotations=
   {"readOnlyHint": True})`; destructive ones (`delete_conversation`,
   `delete_message`, `remove_participant`) carry `{"destructiveHint": True}` and
-  a docstring warning in caps. MCP clients prompt before running these — that
-  confirmation is intentional and must not be engineered around.
+  a docstring warning in caps. Clients can use these hints to ask before running
+  a tool; the server cannot enforce that. Never engineer around a client's
+  confirmation.
 - **Keep the MCP server thin.** Endpoint paths, payloads, OCS handling, and the
   permission bitmask live in the core (`TalkClient`, `permissions.py`). A tool
   in `server.py` should only: call a `TalkClient` method, then serialise the

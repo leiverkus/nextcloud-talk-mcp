@@ -122,6 +122,11 @@ def test_http_401_maps_to_auth_error(make_client):
         client.get("/api/v4/room")
 
 
+def test_http_304_not_modified_is_empty(make_client):
+    client, _ = make_client(httpx.Response(304))
+    assert client.get("/api/v1/chat/x") is None
+
+
 def test_http_404_maps_to_not_found(make_client):
     client, _ = make_client(httpx.Response(404, text="nope"))
     with pytest.raises(NextcloudNotFoundError):
