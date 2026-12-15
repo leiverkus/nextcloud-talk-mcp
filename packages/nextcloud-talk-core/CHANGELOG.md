@@ -4,6 +4,15 @@ Published to PyPI as `nextcloud-talk-core` and tagged `core-vX.Y.Z`; SemVer.
 The public API is `TalkClient`, `OCSClient`, `Settings`, the models, the errors,
 and `permissions_from_flags`. Breaking changes to that surface require a major bump.
 
+## Unreleased
+
+### Fixed
+
+- `TalkClient.wait_for_messages()` with a short `timeout` (0 or 1 s) could still return `[]` at
+  a page of hidden messages: the remaining time rounded down to zero and the
+  follow-up poll was skipped. Follow-up polls now always happen; once the
+  time is used up they run with `timeout=0`, which Talk answers at once.
+
 ## core-v1.2.0 — 2026-12-15
 
 ### Fixed

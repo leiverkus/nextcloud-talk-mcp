@@ -84,7 +84,9 @@ class TalkClient:
 
         If Talk answers with only hidden messages (an empty list and an advanced
         cursor), poll again from that cursor until a visible message arrives or
-        `timeout` runs out, so callers never get stuck on the same cursor.
+        nothing newer exists, so callers never get stuck on the same cursor.
+        Follow-up polls wait only for what is left of `timeout`; once it is
+        used up they do not wait at all (Talk answers `timeout=0` at once).
         """
         deadline = time.monotonic() + min(timeout, 30)
         cursor = last_known_message_id
@@ -93,9 +95,8 @@ class TalkClient:
             if page.messages or page.last_given is None or page.last_given <= cursor:
                 return page.messages
             cursor = page.last_given
-            timeout = int(deadline - time.monotonic())
-            if timeout <= 0:
-                return []
+            # The cursor only moves forward, so this ends after finitely many polls.
+            timeout = max(0, int(deadline - time.monotonic()))
 
     def wait_for_messages_page(
         self,
