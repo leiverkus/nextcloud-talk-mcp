@@ -4,6 +4,24 @@ Published to PyPI as `nextcloud-talk-core` and tagged `core-vX.Y.Z`; SemVer.
 The public API is `TalkClient`, `OCSClient`, `Settings`, the models, the errors,
 and `permissions_from_flags`. Breaking changes to that surface require a major bump.
 
+## core-v1.2.0 — 2026-12-15
+
+### Fixed
+
+- `TalkClient.wait_for_messages()` no longer gets stuck when Talk answers with
+  only hidden messages. Talk then sends an empty list but advances its cursor
+  (`X-Chat-Last-Given`); the client discarded the cursor, so the next poll
+  read the same page again. It now follows the cursor until a visible message
+  arrives or the timeout runs out. The return type is unchanged.
+- `repr(Settings)` no longer contains the app password.
+
+### Added
+
+- `TalkClient.wait_for_messages_page()` returns a `MessagePage` with the
+  visible messages and Talk's cursor (`last_given`), for callers that track
+  the cursor themselves.
+- `OCSClient.get_with_headers()` returns the OCS data and the response headers.
+
 ## core-v1.1.2 — 2026-12-15
 
 ### Fixed

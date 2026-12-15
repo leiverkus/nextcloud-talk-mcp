@@ -4,14 +4,14 @@ Public API (SemVer-stable contract):
   - TalkClient        — high-level domain methods returning typed models
   - OCSClient         — low-level OCS HTTP client
   - Settings          — env-var configuration
-  - models            — Conversation, Message, Attachment, Participant, Mention, Reaction
+  - models            — Conversation, Message, MessagePage, Attachment, Participant, Mention, Reaction
   - errors            — exception hierarchy
   - permissions_from_flags — build the attendee permission bitmask
 """
 
 # __version__ must be defined before importing submodules that read it
 # (client.py uses it for the User-Agent header).
-__version__ = "1.1.2"
+__version__ = "1.2.0"
 
 from nextcloud_talk_core.client import OCSClient
 from nextcloud_talk_core.config import Settings
@@ -28,6 +28,7 @@ from nextcloud_talk_core.models import (
     Conversation,
     Mention,
     Message,
+    MessagePage,
     Participant,
     Reaction,
 )
@@ -40,6 +41,7 @@ __all__ = [
     "Conversation",
     "Mention",
     "Message",
+    "MessagePage",
     "NextcloudAuthError",
     "NextcloudConfigError",
     "NextcloudNotFoundError",

@@ -17,6 +17,12 @@ def clean_env(monkeypatch):
     return monkeypatch
 
 
+def test_repr_hides_app_password():
+    settings = Settings(nc_url="https://nc.example", nc_user="alice", nc_app_password="secret-token")
+    assert "secret-token" not in repr(settings)
+    assert "alice" in repr(settings)
+
+
 def test_all_set_loads_and_normalises(clean_env):
     clean_env.setenv("NC_URL", "https://cloud.example.com/")  # trailing slash
     clean_env.setenv("NC_USER", "alice")

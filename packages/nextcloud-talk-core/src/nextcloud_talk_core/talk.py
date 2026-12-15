@@ -15,6 +15,7 @@ https://nextcloud-talk.readthedocs.io/en/latest/):
 from __future__ import annotations
 
 import json
+import time
 
 from nextcloud_talk_core.client import OCSClient
 from nextcloud_talk_core.config import Settings
@@ -23,6 +24,7 @@ from nextcloud_talk_core.models import (
     Conversation,
     Mention,
     Message,
+    MessagePage,
     Participant,
     Reaction,
 )
@@ -78,10 +80,38 @@ class TalkClient:
         limit: int = 100,
         timeout: int = 30,
     ) -> list[Message]:
+        """Long-poll for new visible messages after `last_known_message_id`.
+
+        If Talk answers with only hidden messages (an empty list and an advanced
+        cursor), poll again from that cursor until a visible message arrives or
+        `timeout` runs out, so callers never get stuck on the same cursor.
+        """
+        deadline = time.monotonic() + min(timeout, 30)
+        cursor = last_known_message_id
+        while True:
+            page = self.wait_for_messages_page(token, cursor, limit, timeout)
+            if page.messages or page.last_given is None or page.last_given <= cursor:
+                return page.messages
+            cursor = page.last_given
+            timeout = int(deadline - time.monotonic())
+            if timeout <= 0:
+                return []
+
+    def wait_for_messages_page(
+        self,
+        token: str,
+        last_known_message_id: int,
+        limit: int = 100,
+        timeout: int = 30,
+    ) -> MessagePage:
+        """One long poll; returns the visible messages and Talk's cursor.
+
+        Use `page.last_given` (when set) as the next `last_known_message_id`.
+        """
         # Talk rejects a timeout above 30 s with HTTP 400 (its API docs say 60).
         timeout = min(timeout, 30)
         limit = min(limit, 200)
-        data = self._ocs.get(
+        data, headers = self._ocs.get_with_headers(
             f"/api/v1/chat/{token}",
             params={
                 "lookIntoFuture": 1,
@@ -96,9 +126,11 @@ class TalkClient:
             # HTTP timeout must outlast the server-side long-poll timeout.
             timeout=timeout + 30,
         )
-        if not data:
-            return []
-        return [Message.from_api(m) for m in data]
+        last_given = headers.get("X-Chat-Last-Given")
+        return MessagePage(
+            messages=[Message.from_api(m) for m in data or []],
+            last_given=int(last_given) if last_given else None,
+        )
 
     # --- chat: write -------------------------------------------------------
 

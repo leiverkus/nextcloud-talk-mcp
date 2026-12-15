@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from nextcloud_talk_core.errors import NextcloudConfigError
 
@@ -12,7 +12,8 @@ from nextcloud_talk_core.errors import NextcloudConfigError
 class Settings:
     nc_url: str
     nc_user: str
-    nc_app_password: str
+    # Kept out of repr() so logging the settings never leaks the password.
+    nc_app_password: str = field(repr=False)
 
     @classmethod
     def from_env(cls) -> Settings:
